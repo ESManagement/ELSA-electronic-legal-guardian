@@ -20,3 +20,4 @@ export * from './plattform/crm.js';
 export * from './plattform/plattform.js';
 export * from './plattform/bildregister.js';
 export * from './moduler/energi/energitrend.js';
+export * from './demokunder/index.js';

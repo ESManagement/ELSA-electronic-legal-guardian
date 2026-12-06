@@ -6,7 +6,8 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "demo": "npm run build && node dist/demo.js"
+    "demo": "npm run build && node dist/demo.js",
+    "demokunder:export": "npm run build && node dist/demokunder-export.js"
   },
   "license": "UNLICENSED",
   "devDependencies": {
