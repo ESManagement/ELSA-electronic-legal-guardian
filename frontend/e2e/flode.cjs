@@ -132,6 +132,22 @@ const ok = (namn, villkor, info = '') => { res.push({ namn, ok: !!villkor, info 
   ok('CRM: ESM-admin godkänner, ej skickad', (await text()).includes('Godkänd – ej skickad'));
   await page.screenshot({ path: ut + '/crm.png', fullPage: true });
 
+  // Demokunder: Björkhamnsbostäder och Björkhamns kommun
+  await page.goto(fil + '#/demokunder');
+  ok('Demokunder: Björkhamnsbostäder visas', (await text()).includes('Björkhamnsbostäder Demo AB') && (await text()).includes('100 000 m²'));
+  await page.getByRole('tab', { name: 'Bestånd' }).click();
+  ok('Demokunder: kontrollsummor stämmer', /1\s200 lägenheter/.test(await text()) && (await text()).includes('Stämmer'));
+  await page.getByRole('tab', { name: 'Tester och facit' }).click();
+  ok('Demokunder: alla facit stämmer, inget kört i ELSA', !(await text()).includes('Avviker') && (await text()).includes('Ej kört'));
+  await page.screenshot({ path: ut + '/demokunder-tester.png', fullPage: false });
+  await page.getByRole('button', { name: /Björkhamns kommun/ }).click();
+  await page.getByRole('tab', { name: 'Pilot H01A' }).click();
+  ok('Demokunder: kommunens skolpilot', (await text()).includes('Björkskolan') && (await text()).includes('FA-001'));
+  await page.getByRole('tab', { name: 'Hinder 1–520' }).click();
+  ok('Demokunder: hindergrupper 1–520', (await text()).includes('501–520'));
+  await page.getByRole('tab', { name: 'Översikt' }).click();
+  await page.screenshot({ path: ut + '/demokunder-kommun.png', fullPage: false });
+
   // Logga ut → hemsidan, mobil
   await page.getByRole('button', { name: 'Logga ut' }).click();
   ok('Utloggning visar hemsidan', (await text()).includes('Jag är kund'));

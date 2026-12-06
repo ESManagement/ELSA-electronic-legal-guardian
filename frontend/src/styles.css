@@ -389,3 +389,11 @@ a.es-modul { text-decoration: none; }
   .hs-topp { padding: 0.8rem 1rem; }
   .hs-hero, .hs-sektion { padding-left: 1rem; padding-right: 1rem; }
 }
+
+/* Demokunder */
+.faktalista { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 0.8rem 0 0; }
+.faktalista dt { color: var(--text-2); font-weight: 600; }
+.faktalista dd { margin: 0; }
+.tidslinje { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--linje); }
+.tidslinje li { padding: 0 0 0.9rem 1rem; position: relative; }
+.tidslinje li::before { content: ""; position: absolute; left: -6px; top: 0.35rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }

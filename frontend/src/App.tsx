@@ -4,6 +4,7 @@ import Admin from "./pages/Admin";
 import ArendeDetalj from "./pages/ArendeDetalj";
 import ElsaStart, { KomIgang, VertikalSida } from "./pages/ElsaStart";
 import Crm from "./pages/Crm";
+import Demokunder from "./pages/Demokunder";
 import Energi from "./pages/Energi";
 import Hemsida from "./pages/Hemsida";
 import Leverans from "./pages/Leverans";
@@ -42,6 +43,7 @@ export default function App() {
         <Route path="/projekt" element={<ProjektLista />} />
         <Route path="/projekt/:id" element={<Projekt />} />
         <Route path="/leverans" element={<Leverans />} />
+        <Route path="/demokunder" element={<Demokunder />} />
         <Route path="/energi" element={<Energi />} />
         <Route path="/organisation" element={<OrganisationSida />} />
         <Route path="/esm/crm" element={<Crm />} />
